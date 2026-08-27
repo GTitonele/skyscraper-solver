@@ -1,25 +1,16 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   board.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gbaccell <gbaccell@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 14:52:22 by gbaccell          #+#    #+#             */
-/*   Updated: 2026/08/02 14:54:15 by gbaccell         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "rush01.h"
-#include <unistd.h>
+#include "skyscraper.h"
 
-//ESCRITA WRITE
+//Writes a single character to standard output.
 void	ft_putchar(char c)
 {
 	write (1, &c, 1);
 }
 
-//INICIAR A matrix
+/*
+ * Initializes every cell of the 4x4 board with zero.
+ * A zero represents an empty cell during the solving process.
+ */
 void	ft_start_matrix(int matrix[4][4])
 {
 	int	l;
@@ -38,7 +29,10 @@ void	ft_start_matrix(int matrix[4][4])
 	}
 }
 
-//ESCREVER matrix
+/*
+ * Prints the completed board to standard output.
+ * Values in each row are separated by a single space.
+ */
 void	ft_matrix(int matrix[4][4])
 {
 	int	l;

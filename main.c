@@ -1,17 +1,15 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gbaccell <gbaccell@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 14:34:59 by gbaccell          #+#    #+#             */
-/*   Updated: 2026/08/02 14:36:03 by gbaccell         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "rush01.h"
+#include "skyscraper.h"
 
+/*
+ * Entry point of the program.
+ *
+ * The program expects exactly one argument containing the 16 visibility
+ * clues. If the input is valid, the matrix is initialized and the solver
+ * searches for a solution.
+ *
+ * If the input is invalid or no solution can be found, "Error" is printed.
+ */
 int	main(int argc, char **argv)
 {
 	int	matrix[4][4];

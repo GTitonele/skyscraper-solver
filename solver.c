@@ -1,18 +1,14 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   solver.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gbaccell <gbaccell@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 14:45:47 by gbaccell          #+#    #+#             */
-/*   Updated: 2026/08/02 14:45:59 by gbaccell         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "rush01.h"
+#include "skyscraper.h"
 
-//FUNCAO PARA CHECAR OS LUGARES
+/*
+ * Checks whether a value can be placed at a given position.
+ *
+ * The value is valid only if it does not already exist in the
+ * selected row or column.
+ *
+ * Returns 1 when the placement is valid and 0 otherwise.
+ */
 int	ft_check_place(int matrix[4][4], int row, int column, int value)
 {
 	int	i;
@@ -29,7 +25,14 @@ int	ft_check_place(int matrix[4][4], int row, int column, int value)
 	return (1);
 }
 
-//PROCURAR ESPACO VAZIO
+/*
+ * Searches the matrix for the next empty position.
+ *
+ * Empty cells are represented by 0. When one is found, its row
+ * and column are stored through the provided pointers.
+ *
+ * Returns 1 when an empty cell is found and 0 when the matrix is full.
+ */
 int	ft_empty(int matrix[4][4], int *row, int *column)
 {
 	int	l;
@@ -54,7 +57,19 @@ int	ft_empty(int matrix[4][4], int *row, int *column)
 	return (0);
 }
 
-//FUNCAO PARA DEFINIR ONDE COLOCAR
+/*
+ * Solves the puzzle recursively using backtracking.
+ *
+ * The function finds the next empty cell and tries each possible
+ * value from 1 to 4. A value is placed only if it does not violate
+ * the row and column constraints.
+ *
+ * If a recursive attempt cannot lead to a valid solution, the cell
+ * is reset to 0 and the next value is tested.
+ *
+ * When no empty cells remain, all visibility clues are checked.
+ * Returns 1 when a valid solution is found and 0 otherwise.
+ */
 int	ft_decision(int matrix[4][4], int tips [16])
 {
 	int	row;

@@ -1,18 +1,12 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   visibility.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gbaccell <gbaccell@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 14:48:50 by gbaccell          #+#    #+#             */
-/*   Updated: 2026/08/02 14:51:25 by gbaccell         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "rush01.h"
+#include "skyscraper.h"
 
-//FUNCAO PARA CONTAR visible esquerda pra direita
+/*
+ * Counts how many buildings are visible from left to right.
+ *
+ * A building is considered visible when it is taller than every
+ * building previously encountered in the row.
+ */
 int	ft_count_visible_left(int row [4])
 {
 	int	i;
@@ -34,7 +28,13 @@ int	ft_count_visible_left(int row [4])
 	return (visible);
 }
 
-//FUNCAO PARA CONTAR visible direita para esquerda
+/*
+ * Counts how many buildings are visible from right to left.
+ *
+ * The row is traversed in reverse order. A building is counted
+ * whenever its height is greater than the tallest building seen
+ * so far from that direction.
+ */
 int	ft_count_visible_right(int row [4])
 {
 	int	i;
@@ -56,19 +56,28 @@ int	ft_count_visible_right(int row [4])
 	return (visible);
 }
 
-//FUNCAO PARA CHECAR A LINHA ESQUERDA PRA DIREITA
+/*
+ * Returns the number of buildings visible in a selected row
+ * when viewed from left to right.
+ */
 int	ft_check_row_left(int matrix[4][4], int l)
 {
 	return (ft_count_visible_left(matrix[l]));
 }
 
-//FUNCAO PARA CHECAR A LINHA DIREITA PRA ESQUERDA
+/*
+ * Returns the number of buildings visible in a selected row
+ * when viewed from right to left.
+ */
 int	ft_check_row_right(int matrix[4][4], int l)
 {
 	return (ft_count_visible_right(matrix[l]));
 }
 
-//FUNCAO PARA CHECAR A column
+/*
+ * Copies a selected column from the matrix into a one-dimensional
+ * array so it can be processed by the visibility functions.
+ */
 void	ft_take_col(int matrix[4][4], int c, int column[4])
 {
 	int	i;

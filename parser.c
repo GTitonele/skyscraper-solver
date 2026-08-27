@@ -1,17 +1,17 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parser.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gbaccell <gbaccell@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 14:39:06 by gbaccell          #+#    #+#             */
-/*   Updated: 2026/08/02 14:39:07 by gbaccell         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "rush01.h"
+#include "skyscraper.h"
 
+/*
+ * Parses and validates the visibility clues received as input.
+ *
+ * The input must contain exactly 16 single-digit values between 1 and 4,
+ * separated by single spaces.
+ *
+ * Each valid character is converted from its ASCII representation to an
+ * integer and stored sequentially in the tips array.
+ *
+ * Returns 1 when the complete input is valid and 0 otherwise.
+ */
 int	ft_parse(char *str, int tips [16])
 {
 	int	i;
