@@ -1,0 +1,27 @@
+# Compiled object files
+*.o
+
+# Executables
+rush-01
+a.out
+*.out
+
+# Debug files
+*.core
+*.dSYM/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# VS Code local settings
+.vscode/
+
+# macOS
+.DS_Store
+
+# Linux
+.directory
